@@ -6,21 +6,25 @@ Language Friend is a React/Vite interface with a FastAPI voice and language-serv
 
 From the repository root, run:
 
-```powershell
-docker compose up --build
+```bash
+docker compose up -d --build
 ```
 
-Open [http://localhost:8080](http://localhost:8080) (the main screen redirects to Human Chat). The AI Bot is at [http://localhost:8080/ai](http://localhost:8080/ai). The frontend proxies `/api/*` to the internal `backend` Compose service, so the backend is not published to the host and browser code never receives provider credentials.
+Open [http://localhost:8080](http://localhost:8080) (the main screen redirects to Human Chat). The AI Bot is at [http://localhost:8080/ai](http://localhost:8080/ai). The frontend proxies `/api/*` to the internal `backend` Compose service, so the backend is not published directly to the host and browser code never receives provider credentials.
 
-To check the backend through that proxy:
+To check container health and connectivity through that proxy:
 
 ```powershell
-Invoke-WebRequest http://localhost:8080/api/health | Select-Object -Expand Content
+# Check running status of both frontend and backend
+docker compose ps
+
+# Check the backend health endpoint
+Invoke-RestMethod http://localhost:8080/api/health
 ```
 
 Stop the stack with:
 
-```powershell
+```bash
 docker compose down
 ```
 
